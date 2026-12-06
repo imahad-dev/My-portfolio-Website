@@ -425,7 +425,7 @@ html:has(.menu[open]) { overflow: hidden; }
 .menu[open] summary::before { transform: rotate(45deg); background: #0b0b0b; }
 .menu[open] summary::after { transform: rotate(-45deg); background: #0b0b0b; }
 .menu > div { position: fixed; inset: 0; z-index: 1; overflow: hidden; display: grid; align-content: center; gap: 6px; padding: 96px var(--m) 40px; perspective: 900px;
-  background: radial-gradient(90% 55% at 100% 0%, rgba(31, 181, 122, .38), transparent 70%), radial-gradient(70% 45% at 0% 100%, rgba(31, 181, 122, .22), transparent 70%), rgba(8, 8, 8, .96); animation: veil .35s ease both; }
+  background: radial-gradient(90% 55% at 100% 0%, rgba(31, 181, 122, .38), transparent 70%), radial-gradient(70% 45% at 0% 100%, rgba(31, 181, 122, .22), transparent 70%), rgba(8, 8, 8, .985); animation: veil .35s ease both; }
 @keyframes veil { from { opacity: 0; } }
 /* perspective floor: a grid laid flat and scrolling toward the viewer */
 .menu > div::before { content: ''; position: absolute; z-index: -1; left: -50%; right: -50%; bottom: -12%; height: 60%; transform: rotateX(72deg); transform-origin: 50% 100%;
@@ -441,3 +441,16 @@ html:has(.menu[open]) { overflow: hidden; }
 .nav .menu .btn { justify-self: start; margin-top: 22px; padding: 14px 24px; font-size: 1.05rem; }
 .menu p { display: flex; gap: 10px; margin-top: 18px; }
 .nav .menu p a { width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border-radius: 14px; font-size: 1.2rem; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2); }
+
+/* phone: the bar stays pinned while scrolling. The glass sits on ::before, because a backdrop-filter on .nav itself
+   would trap the fixed full-screen menu inside the bar. */
+@media (max-width: 560px) {
+  .nav { position: fixed; padding: 10px var(--m); }
+  .nav::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(11, 11, 11, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .08); opacity: 0; transition: opacity .3s; }
+  .scrolled .nav::before { opacity: 1; }
+  html { scroll-padding-top: 76px; }
+}
+
+/* blurred glows (laptop backlight) may bleed past the screen edge; clip sideways so the page never scrolls horizontally. clip, not hidden, keeps sticky working. */
+main { overflow-x: clip; }

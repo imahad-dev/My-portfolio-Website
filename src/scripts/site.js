@@ -126,3 +126,8 @@ if (menu) {
   menu.addEventListener('click', (e) => e.target.closest('a') && (menu.open = false));
   addEventListener('keydown', (e) => e.key === 'Escape' && (menu.open = false));
 }
+
+// The phone bar stays pinned; it gains a glass backing once the page has scrolled past the hero's top.
+const bar = () => document.documentElement.classList.toggle('scrolled', scrollY > 24);
+bar();
+addEventListener('scroll', bar, { passive: true });
